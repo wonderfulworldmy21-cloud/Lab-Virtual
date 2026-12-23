@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="id">
+<!--
+  PORTAL LABORATORIUM VIRTUAL - index.html (tampilan, dipasang di GitHub Pages)
+  1. Isi API_URL di bawah dengan URL Web App Apps Script yang berakhiran /exec.
+  2. Unggah file ini ke repository GitHub dengan nama index.html.
+  3. Settings > Pages > Deploy from a branch > main > /(root) > Save.
+-->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal Lab Virtual</title>
+<meta name="description" content="Portal praktikum virtual interaktif untuk madrasah">
+<meta name="theme-color" content="#3730a3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M13 6h6M14 6v7l-6 10a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-6-10V6' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>
+/* ==================== PENGATURAN ==================== */
+const API_URL = 'TEMPEL_URL_WEB_APP_APPS_SCRIPT_DI_SINI';
+// Contoh: 'https://script.google.com/macros/s/AKfycb.../exec'
+</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--p:#4f46e5;--pd:#3730a3;--pl:#eef2ff;--s:#059669;--sl:#d1fae5;--a:#f59e0b;--al:#fef3c7;--rs:#e11d48;--rl:#ffe4e6;
+--bg:#f8fafc;--sf:#fff;--t:#0f172a;--t2:#64748b;--t3:#94a3b8;--r:14px;--rs2:10px;--sh:0 1px 3px rgba(0,0,0,.06),0 2px 8px rgba(0,0,0,.04);--shl:0 8px 30px rgba(0,0,0,.1);--tr:.2s ease}
+html{scroll-behavior:smooth}body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--t);line-height:1.6;min-height:100vh}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:var(--t3);border-radius:3px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border:none;border-radius:var(--rs2);font-family:inherit;font-size:.85rem;font-weight:600;cursor:pointer;transition:var(--tr);white-space:nowrap}
+.btn .mi{font-size:18px}.btn-p{background:var(--p);color:#fff}.btn-p:hover{background:var(--pd);transform:translateY(-1px);box-shadow:var(--shl)}
+.btn-s{background:var(--s);color:#fff}.btn-s:hover{background:#047857}
+.btn-o{background:transparent;color:var(--p);border:1.5px solid var(--p)}.btn-o:hover{background:var(--pl)}
+.btn-d{background:var(--rs);color:#fff}.btn-d:hover{background:#be123c}
+.btn-g{background:transparent;color:var(--t2);padding:8px 12px}.btn-g:hover{background:#f1f5f9;color:var(--t)}
+.btn-sm{padding:7px 14px;font-size:.8rem}.btn-ic{width:36px;height:36px;padding:0;justify-content:center;border-radius:50%}
+.btn-w{background:rgba(255,255,255,.15);color:#fff;border:1.5px solid rgba(255,255,255,.3);backdrop-filter:blur(4px)}.btn-w:hover{background:rgba(255,255,255,.25)}
+.fg{margin-bottom:14px}.fg label{display:block;font-size:.75rem;font-weight:600;color:var(--t2);margin-bottom:4px;letter-spacing:.03em}
+.fc{width:100%;padding:10px 14px;border:1.5px solid #e2e8f0;border-radius:var(--rs2);font-family:inherit;font-size:.875rem;color:var(--t);background:#fff;transition:var(--tr);outline:none}
+.fc:focus{border-color:var(--p);box-shadow:0 0 0 3px rgba(79,70,229,.1)}
+select.fc{appearance:none;background-image:url("data:image/svg+xml,%3Csvg width='12' height='8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:36px}
+textarea.fc{resize:vertical;min-height:72px}
+.tw{overflow-x:auto}table.tbl{width:100%;border-collapse:collapse;font-size:.85rem}
+.tbl th{background:#f8fafc;padding:10px 14px;text-align:left;font-weight:600;color:var(--t2);font-size:.73rem;text-transform:uppercase;letter-spacing:.04em;border-bottom:2px solid #e2e8f0;white-space:nowrap}
+.tbl td{padding:10px 14px;border-bottom:1px solid #f1f5f9;vertical-align:middle}.tbl tr:hover td{background:#fafbfd}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:.7rem;font-weight:600}
+.b-pending{background:#fef3c7;color:#92400e}.b-aktif{background:#d1fae5;color:#065f46}.b-ditolak{background:#ffe4e6;color:#9f1239}
+#toast-box{position:fixed;top:20px;right:20px;z-index:10000;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toast{display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:var(--rs2);font-size:.85rem;font-weight:500;color:#fff;box-shadow:var(--shl);animation:tIn .3s ease;min-width:240px;pointer-events:auto}
+.toast-ok{background:#059669}.toast-err{background:#ef4444}.toast-info{background:var(--p)}
+@keyframes tIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+.hide{display:none!important}
+
+/* NAV */
+.navbar{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border-bottom:1px solid #e2e8f0;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:58px}
+.nav-brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1rem;color:var(--pd);cursor:pointer}
+.nav-logo{width:34px;height:34px;background:linear-gradient(135deg,var(--p),#7c3aed);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px}
+.nav-acts{display:flex;align-items:center;gap:8px}
+.nav-user{display:flex;align-items:center;gap:8px;padding:5px 12px;border-radius:var(--rs2);background:#f8fafc;font-size:.83rem;font-weight:500;color:var(--t2)}
+.nav-av{width:28px;height:28px;background:var(--p);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700}
+
+/* HERO */
+.hero{position:relative;padding:72px 24px 80px;text-align:center;background:linear-gradient(135deg,#1e1b4b 0%,#3730a3 35%,#4f46e5 60%,#7c3aed 100%);color:#fff;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 50%,rgba(124,58,237,.4) 0%,transparent 50%),radial-gradient(circle at 80% 30%,rgba(6,182,212,.3) 0%,transparent 40%),radial-gradient(circle at 50% 80%,rgba(244,63,94,.2) 0%,transparent 40%)}
+.hero::after{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='.03'%3E%3Ccircle cx='20' cy='20' r='1.5'/%3E%3C/g%3E%3C/svg%3E")}
+.orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.35;animation:of 8s ease-in-out infinite}
+.orb-1{width:300px;height:300px;background:#7c3aed;top:-60px;left:-60px;animation-duration:10s}
+.orb-2{width:200px;height:200px;background:#06b6d4;bottom:-40px;right:10%;animation-duration:12s;animation-delay:2s}
+.orb-3{width:160px;height:160px;background:#f43f5e;top:20%;right:-40px;animation-duration:9s;animation-delay:4s}
+@keyframes of{0%,100%{transform:translate(0,0)}50%{transform:translate(20px,-20px)}}
+.hero-inner{position:relative;z-index:1;max-width:700px;margin:0 auto}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:20px;font-size:.78rem;font-weight:500;margin-bottom:20px;backdrop-filter:blur(6px)}
+.hero h1{font-size:2.4rem;font-weight:800;letter-spacing:-.03em;line-height:1.2;margin-bottom:12px;text-shadow:0 2px 20px rgba(0,0,0,.2)}
+.hero-sub{font-size:1.05rem;font-weight:300;opacity:.85;margin-bottom:24px;max-width:520px;margin-left:auto;margin-right:auto;line-height:1.7}
+.wave{position:relative;margin-top:-2px}.wave svg{display:block;width:100%;height:60px}
+.stats-strip{display:flex;justify-content:center;gap:32px;padding:28px 24px;flex-wrap:wrap}
+.st-item{text-align:center;min-width:90px}.st-num{font-size:1.8rem;font-weight:800;background:linear-gradient(135deg,var(--p),#7c3aed);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.st-lbl{font-size:.7rem;color:var(--t2);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.search-area{max-width:980px;margin:0 auto;padding:0 24px}
+.search-wrap{position:relative;margin-bottom:14px}.search-wrap .mi{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--t3);font-size:20px}
+.search-wrap input{width:100%;padding:13px 18px 13px 48px;border:1.5px solid #e2e8f0;border-radius:var(--r);font-family:inherit;font-size:.95rem;background:var(--sf);box-shadow:var(--sh);outline:none;transition:var(--tr)}
+.search-wrap input:focus{border-color:var(--p);box-shadow:0 0 0 3px rgba(79,70,229,.1)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.chip{padding:6px 16px;border-radius:20px;font-size:.8rem;font-weight:500;cursor:pointer;transition:var(--tr);border:1.5px solid #e2e8f0;background:var(--sf);color:var(--t2);user-select:none}
+.chip:hover{border-color:var(--p);color:var(--p)}.chip.on{background:var(--p);color:#fff;border-color:var(--p)}
+
+/* LAB CARDS */
+.labs-sec{max-width:980px;margin:20px auto;padding:0 24px 48px}
+.labs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
+.lab-card{background:var(--sf);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;transition:var(--tr);display:flex;flex-direction:column;border:1.5px solid transparent}
+.lab-card:hover{transform:translateY(-4px);box-shadow:var(--shl);border-color:var(--pl)}
+.lab-thumb{width:100%;height:160px;overflow:hidden;background:#f1f5f9}
+.lab-thumb img{width:100%;height:100%;object-fit:cover}.lab-thumb-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:3rem;background:linear-gradient(135deg,#eef2ff,#e0e7ff)}
+.lab-body{padding:16px 18px;flex:1;display:flex;flex-direction:column}
+.lab-mp{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:16px;font-size:.7rem;font-weight:600;margin-bottom:8px;width:fit-content}
+.lab-body h3{font-size:.95rem;font-weight:700;margin-bottom:6px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lab-body .desc{font-size:.8rem;color:var(--t2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:1}
+.lab-foot{padding:12px 18px;border-top:1px solid #f1f5f9;display:flex;align-items:center;justify-content:space-between}
+.lab-guru{display:flex;align-items:center;gap:4px;font-size:.75rem;color:var(--t3)}
+.lab-open{display:inline-flex;align-items:center;gap:4px;padding:6px 14px;border-radius:var(--rs2);background:var(--p);color:#fff;font-size:.78rem;font-weight:600;cursor:pointer;transition:var(--tr);border:none;font-family:inherit;text-decoration:none}
+.lab-open:hover{background:var(--pd)}
+.empty{text-align:center;padding:60px 20px;color:var(--t3)}.empty .mi{font-size:48px;margin-bottom:10px;opacity:.3}
+
+/* DETAIL MODAL */
+.det-bg{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:200;display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(3px);animation:fi .15s ease}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.det-card{background:var(--sf);border-radius:16px;width:100%;max-width:600px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2);animation:su .2s ease}
+@keyframes su{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.det-head{padding:20px 24px 16px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.det-head h2{font-size:1.15rem;font-weight:700;line-height:1.4;flex:1}
+.det-meta{padding:0 24px;display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--t2);margin-bottom:16px}
+.det-meta .mi{font-size:16px;vertical-align:-3px;margin-right:2px}
+/* Formatted Petunjuk */
+.det-pet{margin:0 24px 16px;padding:16px 18px;background:linear-gradient(135deg,#fffbeb,#fef9e7);border-radius:var(--rs2);border:1px solid #fde68a}
+.det-pet h4{font-size:.82rem;font-weight:700;color:#92400e;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.pet-steps{counter-reset:stp;list-style:none;padding:0}
+.pet-steps li{display:flex;gap:12px;margin-bottom:10px;font-size:.83rem;color:#78350f;line-height:1.65;align-items:flex-start}
+.pet-steps li:last-child{margin-bottom:0}
+.pet-step-num{flex-shrink:0;width:24px;height:24px;border-radius:50%;background:#f59e0b;color:#fff;font-size:.7rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.pet-step-txt{flex:1}
+/* Formatted Deskripsi */
+.det-desc{margin:0 24px 16px;font-size:.88rem;color:var(--t2);line-height:1.7}
+.det-action{padding:16px 24px 24px;text-align:center}
+.det-action a{font-size:.95rem;padding:12px 28px;text-decoration:none}
+
+/* LOGIN */
+.login-page{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1e1b4b,#3730a3,#4f46e5,#7c3aed);padding:24px;position:relative;overflow:hidden}
+.login-card{position:relative;z-index:1;width:100%;max-width:400px;background:var(--sf);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.3);overflow:hidden}
+.login-top{padding:28px 28px 18px;text-align:center}.login-top .nav-logo{width:52px;height:52px;font-size:24px;margin:0 auto 14px;border-radius:14px;box-shadow:0 4px 16px rgba(79,70,229,.3)}
+.login-top h2{font-size:1.15rem}.login-top p{font-size:.83rem;color:var(--t2);margin-top:2px}
+.login-body{padding:4px 28px 28px}.login-err{color:var(--rs);font-size:.8rem;text-align:center;margin-bottom:10px;min-height:18px}
+
+/* DASHBOARD */
+.dash{display:flex;min-height:calc(100vh - 58px)}
+.sb{width:230px;background:var(--sf);border-right:1px solid #e2e8f0;padding:16px 0;flex-shrink:0;display:flex;flex-direction:column}
+.sb-lbl{padding:6px 18px;font-size:.68rem;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:.06em}
+.sb-item{display:flex;align-items:center;gap:10px;padding:9px 18px;font-size:.85rem;font-weight:500;color:var(--t2);cursor:pointer;transition:var(--tr);border-left:3px solid transparent;position:relative}
+.sb-item:hover{background:#f8fafc;color:var(--t)}.sb-item.on{color:var(--p);background:var(--pl);border-left-color:var(--p);font-weight:600}
+.sb-item .mi{font-size:20px}.sb-div{height:1px;background:#e2e8f0;margin:10px 18px}
+.sb-badge{position:absolute;right:14px;background:var(--rs);color:#fff;font-size:.6rem;font-weight:700;padding:2px 7px;border-radius:10px;min-width:18px;text-align:center}
+.dm{flex:1;padding:24px;overflow-y:auto;max-height:calc(100vh - 58px)}
+.dt{margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.sc-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin-bottom:20px}
+.sc{background:var(--sf);border-radius:var(--r);padding:18px;box-shadow:var(--sh);display:flex;align-items:center;gap:14px}
+.sc .sc-ic{width:44px;height:44px;border-radius:var(--rs2);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.sc .sc-n{font-size:1.4rem;font-weight:800}.sc .sc-l{font-size:.72rem;color:var(--t2);font-weight:500}
+.dp{background:var(--sf);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+.dp-h{padding:14px 18px;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.dp-h h3{font-size:.95rem}
+.fp{background:var(--sf);border-radius:var(--r);box-shadow:var(--sh);padding:22px;margin-bottom:20px}
+.fp h3{margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid #e2e8f0;font-size:1rem}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fa{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;padding-top:12px;border-top:1px solid #f1f5f9}
+
+/* Rejection notice */
+.reject-box{margin:0 0 14px;padding:12px 16px;background:#fff1f2;border:1px solid #fecdd3;border-radius:var(--rs2);font-size:.83rem;color:#9f1239}
+.reject-box strong{display:block;margin-bottom:4px;font-size:.78rem}
+
+/* Thumbnail */
+.th-area{display:flex;gap:12px;align-items:flex-start}
+.th-prev{width:120px;height:80px;border-radius:var(--rs2);background:#f1f5f9;overflow:hidden;display:flex;align-items:center;justify-content:center;border:1.5px dashed #cbd5e1;flex-shrink:0}
+.th-prev img{width:100%;height:100%;object-fit:cover}.th-ctrl{flex:1}
+.th-tabs{display:flex;gap:0;margin-bottom:8px;border:1.5px solid #e2e8f0;border-radius:var(--rs2);overflow:hidden}
+.th-tab{flex:1;padding:6px;text-align:center;font-size:.75rem;font-weight:600;cursor:pointer;background:#f8fafc;color:var(--t2);transition:var(--tr);border:none;font-family:inherit}
+.th-tab.on{background:var(--p);color:#fff}
+
+/* Verify card */
+.v-card{background:var(--sf);border-radius:var(--r);box-shadow:var(--sh);padding:18px;margin-bottom:14px;border-left:4px solid var(--a)}
+.v-card h4{font-size:.95rem;font-weight:700;margin-bottom:4px}.v-card .v-meta{font-size:.78rem;color:var(--t2);margin-bottom:8px}
+.v-card .v-desc{font-size:.83rem;color:var(--t2);margin-bottom:10px;line-height:1.6}
+.v-card .v-url{font-size:.78rem;color:var(--p);word-break:break-all;margin-bottom:12px;display:block}
+.v-acts{display:flex;gap:8px;flex-wrap:wrap}
+
+/* Confirm & Reject dialog */
+.cf-bg{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:300;display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(3px)}
+.cf-box{background:var(--sf);border-radius:var(--r);padding:28px;max-width:420px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.2);animation:su .2s ease}
+.cf-box .mi{font-size:44px;margin-bottom:10px}.cf-box h3{margin-bottom:6px;font-size:1rem}.cf-box p{font-size:.875rem;color:var(--t2);margin-bottom:18px}
+.cf-acts{display:flex;gap:8px;justify-content:center}
+.idle-warn{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:9998;background:#1e1b4b;color:#fff;padding:10px 20px;border-radius:var(--rs2);font-size:.83rem;font-weight:500;box-shadow:var(--shl);animation:tIn .3s ease}
+.footer{text-align:center;padding:18px;font-size:.73rem;color:var(--t3);border-top:1px solid #e2e8f0;background:var(--sf)}
+@media(max-width:768px){.sb{position:fixed;left:-260px;top:58px;bottom:0;z-index:50;width:250px;transition:var(--tr);box-shadow:none}.sb.open{left:0;box-shadow:4px 0 20px rgba(0,0,0,.1)}.sb-ov{position:fixed;inset:0;top:58px;background:rgba(0,0,0,.3);z-index:49}.dm{padding:16px}.hero h1{font-size:1.7rem}.hero{padding:48px 20px 60px}.labs-grid{grid-template-columns:1fr}.fr{grid-template-columns:1fr}.sc-row{grid-template-columns:1fr 1fr}.det-card{max-height:100vh;border-radius:12px}.nav-brand span{display:none}.th-area{flex-direction:column}.th-prev{width:100%;height:120px}}
+
+/* PROGRES & KERANGKA MUAT */
+#bar{position:fixed;top:0;left:0;right:0;height:3px;z-index:10001;overflow:hidden;opacity:0;transition:opacity .2s;pointer-events:none}
+#bar.on{opacity:1}#bar::after{content:'';position:absolute;inset:0;width:40%;background:linear-gradient(90deg,transparent,#06b6d4,#7c3aed);animation:jalan 1s linear infinite}
+@keyframes jalan{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+.sk{height:310px;border-radius:var(--r);background:linear-gradient(100deg,#eef2f7 40%,#f8fafc 50%,#eef2f7 60%);background-size:200% 100%;animation:sk 1.2s linear infinite}
+@keyframes sk{to{background-position:-200% 0}}
+.btn:disabled{opacity:.6;cursor:wait;transform:none;box-shadow:none}
+.mi{font-family:'Material Icons Round';user-select:none}
+button.link{background:none;border:none;font:inherit;font-size:.83rem;color:var(--t2);cursor:pointer;padding:6px}button.link:hover{color:var(--p)}
+button.nav-brand{background:none;border:none;font-family:inherit;text-align:left}
+button.chip{font-family:inherit}
+button.sb-item{width:100%;background:none;border-top:none;border-right:none;border-bottom:none;font-family:inherit;text-align:left}
+:focus-visible{outline:3px solid rgba(79,70,229,.45);outline-offset:2px}
+#labs-anchor{scroll-margin-top:78px}
+.labs-grid .empty{grid-column:1/-1}
+.nav-user #nav-nm{max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.b-draft{background:#e2e8f0;color:#334155}
+.tbl .acts{white-space:nowrap}.tbl .acts .btn{padding:7px 9px}.tbl .note{font-size:.75rem;color:var(--rs);margin-top:4px;max-width:420px;white-space:pre-line}
+.tbl .kosong{text-align:center;padding:36px;color:var(--t3)}
+.info-box{margin:0 0 14px;padding:12px 16px;background:var(--pl);border:1px solid #c7d2fe;border-radius:var(--rs2);font-size:.83rem;color:var(--pd)}
+.reject-box{white-space:pre-line}
+.hint{font-size:.75rem;color:var(--t2);margin-top:4px;line-height:1.5}
+.fa{flex-wrap:wrap}
+.det-card{overflow-wrap:anywhere}
+.det-desc p{margin-bottom:8px}.det-desc p:first-child{font-size:.95rem;color:var(--t)}
+.det-desc ul{margin:0 0 8px 20px}.det-desc strong{color:var(--t)}
+.det-pet h5{font-size:.83rem;font-weight:700;color:#92400e;margin:14px 0 8px}.det-pet h4+h5,.pet-box>h5:first-child{margin-top:0}
+.pet-steps ul{margin:4px 0 0 18px}.pet-steps li li{display:list-item;margin-bottom:2px}
+.pet-steps + h5{margin-top:14px}
+.pet-list{margin:0 0 10px 20px;font-size:.83rem;color:#78350f;line-height:1.65}
+.v-card .pet-box{margin-bottom:12px;padding:14px;background:#fffbeb;border-radius:8px;border:1px solid #fde68a}
+.v-card .det-desc{margin:0 0 10px}
+.batang{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:.8rem;font-weight:500}
+.batang .nm{width:110px;text-align:right;flex-shrink:0;overflow-wrap:anywhere}.batang .jalur{flex:1;background:#f1f5f9;border-radius:6px;height:22px;overflow:hidden}
+.batang .isi{height:100%;border-radius:6px}.batang .jm{width:28px;font-weight:700}
+.footer{line-height:1.9}.footer a{color:var(--p);font-weight:600;text-decoration:none}.footer a:hover{text-decoration:underline}
+@media(min-width:769px){#btn-mob{display:none}}
+@media(max-width:768px){.nav-brand .nav-logo{display:flex}.nav-brand .mi{display:block}.nav-user #nav-nm{display:none}.navbar{padding:0 12px}.dash{display:block}.dm{max-height:none}.fp{padding:16px}.toast{min-width:0}#toast-box{left:16px}.navbar .teks{display:none}.idle-warn{width:calc(100% - 32px);text-align:center}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}html{scroll-behavior:auto}}
+#toast-box{top:70px}.toast{pointer-events:none;max-width:min(420px,calc(100vw - 32px))}
+.wave{margin-top:-60px;z-index:1;pointer-events:none}.hero{padding-bottom:110px}
+.lab-guru .mi{font-size:15px}.v-card .pet-box{margin:0 0 12px}
+@media(max-width:768px){.hero{padding-bottom:100px}.stats-strip{gap:8px;padding:20px 12px;flex-wrap:nowrap}.st-item{min-width:0;flex:1}}
+.labs-sec{min-height:calc(100vh - 210px)}
+</style>
+</head>
+<body>
+<div id="bar" role="progressbar" aria-label="Memuat"></div>
+<div id="toast-box" aria-live="polite"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <button class="nav-brand" data-act="beranda" title="Ke beranda"><span class="nav-logo"><span class="mi material-icons-round">science</span></span><span id="nav-title">Portal Lab Virtual</span></button>
+  <div class="nav-acts">
+    <button class="btn btn-g hide" id="btn-mob" data-act="menu" aria-label="Buka menu"><span class="mi material-icons-round">menu</span></button>
+    <button class="btn btn-o btn-sm" id="btn-masuk" data-act="ke-login"><span class="mi material-icons-round">login</span> Masuk</button>
+    <button class="btn btn-o btn-sm hide" id="btn-pindah"></button>
+    <div class="nav-user hide" id="nav-u"><div class="nav-av" id="nav-av"></div><span id="nav-nm"></span></div>
+    <button class="btn btn-g btn-sm hide" id="btn-keluar" data-act="keluar" title="Keluar" aria-label="Keluar"><span class="mi material-icons-round">logout</span></button>
+  </div>
+</nav>
+
+<!-- BERANDA -->
+<div id="page-beranda" class="page">
+  <section class="hero"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+    <div class="hero-inner">
+      <div class="hero-badge hide" id="hero-badge"><span class="mi material-icons-round" style="font-size:14px">school</span> <span id="hero-ta"></span></div>
+      <h1 id="hero-title">Portal Laboratorium Virtual</h1>
+      <p class="hero-sub" id="hero-desc">Jelajahi dunia sains melalui praktikum virtual</p>
+      <button class="btn btn-w" data-act="jelajah"><span class="mi material-icons-round">explore</span> Jelajahi Lab</button>
+    </div>
+  </section>
+  <div class="wave"><svg viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path fill="#f8fafc" d="M0,60 L0,20 Q360,60 720,20 Q1080,-20 1440,20 L1440,60Z"/></svg></div>
+  <div class="stats-strip">
+    <div class="st-item"><div class="st-num" id="sL">0</div><div class="st-lbl">Lab Virtual</div></div>
+    <div class="st-item"><div class="st-num" id="sM">0</div><div class="st-lbl">Mata Pelajaran</div></div>
+    <div class="st-item"><div class="st-num" id="sG">0</div><div class="st-lbl">Kontributor</div></div>
+  </div>
+  <div class="search-area" id="labs-anchor">
+    <div class="search-wrap"><span class="mi material-icons-round">search</span><input type="search" id="srcInp" placeholder="Cari praktikum virtual..." aria-label="Cari praktikum virtual"></div>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="labs-sec"><div class="labs-grid" id="labsGrid"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></div>
+  <footer class="footer"><span id="ft-nm">Portal Lab Virtual</span> &copy; <span id="ft-yr"></span><span id="ft-al"></span><br>Dikembangkan oleh <a href="https://wa.me/6281225316665" target="_blank" rel="noopener">Dr. M. Miftakhul Falah, M.Pd., M.Si.</a></footer>
+</div>
+
+<!-- LOGIN -->
+<div id="page-login" class="page hide">
+  <div class="login-page"><div class="orb orb-1"></div><div class="orb orb-2"></div>
+    <div class="login-card">
+      <div class="login-top"><div class="nav-logo"><span class="mi material-icons-round">science</span></div><h2>Selamat Datang</h2><p>Masuk sebagai Guru atau Admin</p></div>
+      <form class="login-body" id="f-login">
+        <div class="login-err" id="lErr" role="alert"></div>
+        <div class="fg"><label for="lU">Username</label><input type="text" class="fc" id="lU" autocomplete="username" autocapitalize="none" spellcheck="false"></div>
+        <div class="fg"><label for="lP">Password</label><input type="password" class="fc" id="lP" autocomplete="current-password"></div>
+        <button type="submit" class="btn btn-p" style="width:100%;justify-content:center;padding:12px"><span class="mi material-icons-round">login</span> Masuk</button>
+        <div style="text-align:center;margin-top:10px"><button type="button" class="link" data-act="beranda">Kembali ke beranda</button></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD GURU -->
+<div id="page-guru" class="page hide">
+  <div class="dash">
+    <aside class="sb"><div class="sb-lbl">Menu Guru</div>
+      <button class="sb-item" data-panel="g-labs"><span class="mi material-icons-round">science</span> Lab Saya</button>
+      <button class="sb-item" data-panel="form-lab"><span class="mi material-icons-round">add_circle</span> Tambah Lab</button>
+      <div class="sb-div"></div>
+      <button class="sb-item" data-panel="profil"><span class="mi material-icons-round">person</span> Profil</button>
+    </aside>
+    <div class="sb-ov hide" data-act="menu"></div>
+    <main class="dm">
+      <div id="pn-g-labs" class="pn">
+        <div class="dt"><h2>Lab Virtual Saya</h2><button class="btn btn-p btn-sm" data-act="lab-baru"><span class="mi material-icons-round">add</span> Tambah</button></div>
+        <div class="dp"><div class="tw"><table class="tbl"><thead><tr><th>Judul</th><th>Mapel</th><th>Status</th><th>Diperbarui</th><th>Aksi</th></tr></thead><tbody id="tb-glabs"></tbody></table></div></div>
+      </div>
+      <div class="slot"></div>
+    </main>
+  </div>
+</div>
+
+<!-- DASHBOARD ADMIN -->
+<div id="page-admin" class="page hide">
+  <div class="dash">
+    <aside class="sb"><div class="sb-lbl">Menu Admin</div>
+      <button class="sb-item" data-panel="a-dash"><span class="mi material-icons-round">dashboard</span> Dashboard</button>
+      <button class="sb-item" data-panel="a-verify"><span class="mi material-icons-round">fact_check</span> Verifikasi<span class="sb-badge hide" id="badge-pending"></span></button>
+      <button class="sb-item" data-panel="a-labs"><span class="mi material-icons-round">science</span> Lab Virtual</button>
+      <button class="sb-item" data-panel="a-users"><span class="mi material-icons-round">people</span> Kelola User</button>
+      <button class="sb-item" data-panel="a-mapel"><span class="mi material-icons-round">category</span> Mata Pelajaran</button>
+      <div class="sb-div"></div>
+      <button class="sb-item" data-panel="a-set"><span class="mi material-icons-round">settings</span> Pengaturan</button>
+      <button class="sb-item" data-panel="profil"><span class="mi material-icons-round">person</span> Profil</button>
+    </aside>
+    <div class="sb-ov hide" data-act="menu"></div>
+    <main class="dm">
+      <div id="pn-a-dash" class="pn">
+        <div class="dt"><h2>Dashboard</h2></div>
+        <div class="sc-row" id="a-sc"></div>
+        <div class="dp"><div class="dp-h"><h3>Lab aktif per mata pelajaran</h3></div><div style="padding:18px" id="a-chart"></div></div>
+      </div>
+      <div id="pn-a-verify" class="pn hide"><div class="dt"><h2>Verifikasi Lab</h2></div><div id="verify-list"></div></div>
+      <div id="pn-a-labs" class="pn hide"><div class="dt"><h2>Semua Lab Virtual</h2></div><div class="dp"><div class="tw"><table class="tbl"><thead><tr><th>Judul</th><th>Mapel</th><th>Guru</th><th>Status</th><th>Diperbarui</th><th>Aksi</th></tr></thead><tbody id="tb-alabs"></tbody></table></div></div></div>
+      <div id="pn-a-users" class="pn hide">
+        <div class="dt"><h2>Kelola User</h2><button class="btn btn-p btn-sm" data-act="user-baru"><span class="mi material-icons-round">person_add</span> Tambah</button></div>
+        <form class="fp hide" id="f-user" autocomplete="off"><h3 id="uf-t"></h3><input type="hidden" id="uId">
+          <div class="fr"><div class="fg"><label for="uNm">Nama lengkap</label><input type="text" class="fc" id="uNm"></div><div class="fg"><label for="uUn">Username</label><input type="text" class="fc" id="uUn" autocapitalize="none" spellcheck="false" autocomplete="off"></div></div>
+          <div class="fr"><div class="fg"><label for="uPw">Password</label><input type="text" class="fc" id="uPw" autocomplete="off"><div class="hint" id="pw-h"></div></div><div class="fg"><label for="uRl">Peran</label><select class="fc" id="uRl"><option value="guru">Guru</option><option value="admin">Admin</option></select></div></div>
+          <div class="fa"><button type="button" class="btn btn-g" data-act="tutup-form">Batal</button><button type="submit" class="btn btn-p"><span class="mi material-icons-round">save</span> Simpan</button></div>
+        </form>
+        <div class="dp"><div class="tw"><table class="tbl"><thead><tr><th>Nama</th><th>Username</th><th>Peran</th><th>Aksi</th></tr></thead><tbody id="tb-ausers"></tbody></table></div></div>
+      </div>
+      <div id="pn-a-mapel" class="pn hide">
+        <div class="dt"><h2>Mata Pelajaran</h2><button class="btn btn-p btn-sm" data-act="mapel-baru"><span class="mi material-icons-round">add</span> Tambah</button></div>
+        <form class="fp hide" id="f-mapel"><h3 id="mf-t"></h3><input type="hidden" id="mId">
+          <div class="fg"><label for="mNm">Nama mapel</label><input type="text" class="fc" id="mNm"></div>
+          <div class="fr"><div class="fg"><label for="mWr">Warna label</label><input type="color" class="fc" id="mWr" style="height:42px;padding:4px"></div><div class="fg"><label for="mIc">Icon (emoji)</label><input type="text" class="fc" id="mIc" placeholder="🔬" maxlength="16"></div></div>
+          <div class="fa"><button type="button" class="btn btn-g" data-act="tutup-form">Batal</button><button type="submit" class="btn btn-p"><span class="mi material-icons-round">save</span> Simpan</button></div>
+        </form>
+        <div class="dp"><div class="tw"><table class="tbl"><thead><tr><th>Icon</th><th>Nama</th><th>Warna</th><th>Aksi</th></tr></thead><tbody id="tb-amapel"></tbody></table></div></div>
+      </div>
+      <div id="pn-a-set" class="pn hide">
+        <form class="fp" id="f-set" style="max-width:540px"><h3>Pengaturan Portal</h3>
+          <div class="fg"><label for="sNm">Nama madrasah</label><input type="text" class="fc" id="sNm"></div>
+          <div class="fg"><label for="sDc">Deskripsi</label><textarea class="fc" id="sDc" rows="2"></textarea></div>
+          <div class="fg"><label for="sTA">Tahun ajaran</label><input type="text" class="fc" id="sTA"></div>
+          <div class="fg"><label for="sAl">Alamat</label><input type="text" class="fc" id="sAl"></div>
+          <div class="fa"><button type="submit" class="btn btn-p"><span class="mi material-icons-round">save</span> Simpan</button></div>
+        </form>
+      </div>
+      <div class="slot"></div>
+    </main>
+  </div>
+</div>
+
+<!-- PANEL BERSAMA: dipindahkan ke dashboard guru atau admin sesuai peran -->
+<div id="bersama" class="hide">
+  <div id="pn-form-lab" class="pn hide">
+    <div id="lab-tolak" class="reject-box hide"></div>
+    <div id="lab-info" class="info-box hide"></div>
+    <form class="fp" id="f-lab"><h3 id="gf-t"></h3><input type="hidden" id="gLId">
+      <div class="fr"><div class="fg"><label for="gLJudul">Judul lab</label><input type="text" class="fc" id="gLJudul" maxlength="200" placeholder="Contoh: Titrasi Asam Basa"></div><div class="fg"><label for="gLMapel">Mata pelajaran</label><select class="fc" id="gLMapel"></select></div></div>
+      <div class="fg"><label for="gLDesc">Deskripsi</label><textarea class="fc" id="gLDesc" rows="3" maxlength="5000" placeholder="Apa yang dipelajari siswa di lab ini?"></textarea></div>
+      <div class="fg"><label for="gLPet">Petunjuk kerja</label><textarea class="fc" id="gLPet" rows="7" maxlength="20000" placeholder="Buka simulator dan pilih jenis titrasi&#10;Pilih indikator pH yang sesuai&#10;Amati perubahan warna larutan"></textarea><div class="hint">Tulis satu langkah per baris, nomor dibuat otomatis. Akhiri baris dengan titik dua (:) untuk subjudul, awali dengan tanda minus (-) untuk rincian.</div></div>
+      <div class="fg"><label for="gLUrl">URL lab virtual</label><input type="text" inputmode="url" class="fc" id="gLUrl" placeholder="https://phet.colorado.edu/..." autocapitalize="none" spellcheck="false"></div>
+      <div class="fg"><label>Thumbnail (opsional)</label>
+        <div class="th-area"><div class="th-prev" id="gThPrev"></div>
+          <div class="th-ctrl"><div class="th-tabs"><button type="button" class="th-tab on" data-th="url">URL Gambar</button><button type="button" class="th-tab" data-th="upload">Unggah File</button></div>
+            <div id="gThUrl"><input type="text" inputmode="url" class="fc" id="gLThU" placeholder="https://..." aria-label="URL thumbnail" autocapitalize="none" spellcheck="false"></div>
+            <div id="gThFile" class="hide"><input type="file" id="gLThF" accept="image/png,image/jpeg,image/gif,image/webp" aria-label="File thumbnail" style="font-size:.8rem;max-width:100%"><div id="gThSt" class="hint"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="fa"><button type="button" class="btn btn-g" data-act="batal-lab">Batal</button><button type="submit" class="btn btn-o" id="btn-draft" value="draft"><span class="mi material-icons-round">drafts</span> Simpan Draft</button><button type="submit" class="btn btn-p" id="btn-kirim" value="kirim"></button></div>
+    </form>
+  </div>
+  <div id="pn-profil" class="pn hide">
+    <form class="fp" id="f-pass" style="max-width:460px"><h3>Profil &amp; Ubah Password</h3>
+      <div class="fg"><label for="pN">Nama</label><input type="text" class="fc" id="pN" readonly style="background:#f8fafc"></div>
+      <div class="fg"><label for="pU">Username</label><input type="text" class="fc" id="pU" readonly autocomplete="username" style="background:#f8fafc"></div>
+      <hr style="margin:14px 0;border:none;border-top:1px solid #e2e8f0">
+      <div class="fg"><label for="pO">Password lama</label><input type="password" class="fc" id="pO" autocomplete="current-password"></div>
+      <div class="fg"><label for="pW">Password baru</label><input type="password" class="fc" id="pW" autocomplete="new-password"><div class="hint">Minimal 6 karakter.</div></div>
+      <div class="fa"><button type="submit" class="btn btn-p"><span class="mi material-icons-round">lock</span> Ubah Password</button></div>
+    </form>
+  </div>
+</div>
+
+<!-- DETAIL LAB -->
+<div id="det-modal" class="det-bg hide" role="dialog" aria-modal="true" aria-labelledby="dl-t">
+  <div class="det-card">
+    <div class="det-head"><h2 id="dl-t"></h2><button class="btn btn-g btn-ic" data-act="tutup-detail" aria-label="Tutup"><span class="mi material-icons-round">close</span></button></div>
+    <div class="det-meta"><span><span class="mi material-icons-round">category</span> <span id="dl-mp"></span></span><span><span class="mi material-icons-round">person</span> <span id="dl-gr"></span></span></div>
+    <div id="dl-desc" class="det-desc"></div>
+    <div id="dl-pet" class="det-pet"><h4><span class="mi material-icons-round" style="font-size:16px">assignment</span> Petunjuk Kerja</h4><div class="pet-box" id="dl-pet-isi"></div></div>
+    <div class="det-action"><a id="dl-link" target="_blank" rel="noopener" class="btn btn-p"><span class="mi material-icons-round">open_in_new</span> Buka Lab Virtual</a><p class="hint">Lab akan terbuka di tab baru</p></div>
+  </div>
+</div>
+
+<!-- KONFIRMASI -->
+<div id="cf" class="cf-bg hide" role="dialog" aria-modal="true" aria-labelledby="cf-t">
+  <form class="cf-box" id="f-cf">
+    <span class="mi material-icons-round" id="cf-ic"></span><h3 id="cf-t"></h3><p id="cf-m"></p>
+    <div class="fg hide" id="cf-alasan" style="text-align:left"><label for="cf-tx">Alasan</label><textarea class="fc" id="cf-tx" rows="3" maxlength="2000" placeholder="Contoh: URL tidak dapat diakses, mohon ganti dengan tautan yang aktif"></textarea></div>
+    <div class="cf-acts"><button type="button" class="btn btn-g" data-act="tutup-cf">Batal</button><button type="submit" class="btn btn-d" id="cf-ok"></button></div>
+  </form>
+</div>
+
+<script>
+(function () {
+'use strict';
+
+/* ===== KEADAAN APLIKASI ===== */
+var S = { settings: {}, mapel: [], labs: [], kelola: [], users: [] };
+var U = null, TOKEN = '', filterMapel = 'all', panelAktif = '', terakhirSegar = 0;
+var thMode = 'url', thFile = null, aksiCf = null, dimuat = false;
+
+var $ = function (id) { return document.getElementById(id); };
+var semua = function (q, el) { return Array.prototype.slice.call((el || document).querySelectorAll(q)); };
+var tampil = function (id, ya) { $(id).classList.toggle('hide', !ya); };
+var ikon = function (n) { return '<span class="mi material-icons-round">' + n + '</span>'; };
+
+/* Penyimpanan browser bisa diblokir (mode privat), jadi selalu ada cadangan di memori */
+var memori = {}, adaLS = false;
+try { localStorage.setItem('lv_uji', '1'); localStorage.removeItem('lv_uji'); adaLS = true; } catch (e) {}
+var simpan = {
+  get: function (k) { return adaLS ? localStorage.getItem(k) : (k in memori ? memori[k] : null); },
+  set: function (k, v) { if (!adaLS) { memori[k] = String(v); return; } try { localStorage.setItem(k, v); } catch (e) {} },
+  del: function (k) { if (adaLS) localStorage.removeItem(k); else delete memori[k]; }
+};
+
+/* ===== KEAMANAN TEKS ===== */
+function esc(s) {
+  return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+function urlAman(u) { return /^https?:\/\//i.test(u || '') ? u : ''; }
+
+/* ===== KOMUNIKASI SERVER ===== */
+var berjalan = 0, versi = 0; // versi naik setiap ada penyimpanan, agar data latar belakang yang terlambat tidak menimpa data baru
+function bar(d) { berjalan += d; $('bar').classList.toggle('on', berjalan > 0); }
+
+function apiSiap() { return /^https?:\/\/.+\/exec$/.test(API_URL.trim()); }
+function tunggu(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
+
+function kirimApi(badan) {
+  var batal = new AbortController(), t = setTimeout(function () { batal.abort(); }, 60000);
+  // Tanpa header tambahan: Apps Script tidak melayani permintaan preflight (OPTIONS)
+  return fetch(API_URL.trim(), { method: 'POST', body: badan, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, credentials: 'omit', signal: batal.signal })
+    .then(function (r) { return r.text(); })
+    .catch(function (e) {
+      throw new Error(batal.signal.aborted ? 'Server terlalu lama merespons. Coba lagi.' : 'Tidak dapat menghubungi server. Periksa koneksi internet, lalu coba lagi.');
+    })
+    .then(function (x) { clearTimeout(t); return x; }, function (e) { clearTimeout(t); throw e; })
+    .then(function (teks) {
+      try { return JSON.parse(teks); }
+      catch (e) { throw new Error('Jawaban server tidak dikenali. Pastikan deployment Apps Script memakai akses "Anyone".'); }
+    });
+}
+
+function panggil(fn) {
+  if (!apiSiap()) return Promise.reject(new Error('API_URL di index.html belum diisi dengan URL Web App Apps Script (berakhiran /exec).'));
+  var badan = JSON.stringify({ fn: fn, args: Array.prototype.slice.call(arguments, 1) });
+  var membaca = fn === 'getPublicData' || fn === 'getAppData' || fn === 'login';
+  bar(1);
+  return kirimApi(badan)
+    .catch(function (e) { // permintaan baca aman diulang sekali; penyimpanan tidak diulang agar data tidak ganda
+      if (!membaca) throw e;
+      return tunggu(1000).then(function () { return kirimApi(badan); });
+    })
+    .then(function (x) { bar(-1); return x; }, function (e) { bar(-1); throw e; });
+}
+
+/* Panggilan yang butuh login. Hasilnya null bila gagal (pesan sudah ditampilkan). */
+function kerjakan(tombol, fn, arg, pesan) {
+  if (tombol) { if (tombol.disabled) return Promise.resolve(null); tombol.disabled = true; }
+  var sesi = U && U.id, latar = fn === 'getAppData';
+  if (!latar) versi++;
+  var v = versi;
+  return panggil.apply(null, [fn, TOKEN].concat(arg || [])).then(function (r) {
+    if (!U || U.id !== sesi) return null; // sudah keluar selagi menunggu
+    if (latar && v !== versi) return null;
+    if (!r.success) {
+      if (r.code === 'SESI') { keluar(); showP('login'); }
+      toast(r.message, 'err');
+      return null;
+    }
+    if (r.data) terima(r);
+    if (pesan) toast(pesan, 'ok');
+    return r;
+  }).catch(function (e) { toast(e.message, 'err'); return null; })
+    .then(function (r) { if (tombol) tombol.disabled = false; return r; });
+}
+
+function terima(r) {
+  if (r.token) TOKEN = r.token;
+  if (r.user) U = r.user;
+  simpan.set('lv_sesi', JSON.stringify({ u: U, t: TOKEN }));
+  pasangData(r.data);
+  terakhirSegar = Date.now();
+}
+
+function pasangData(d) {
+  S = { settings: d.settings || {}, mapel: d.mapel || [], labs: d.labs || [], kelola: d.kelola || [], users: d.users || [] };
+  dimuat = true;
+  simpan.set('lv_publik', JSON.stringify({ settings: S.settings, mapel: S.mapel, labs: S.labs }));
+  gambarUlang();
+}
+
+function gambarUlang() {
+  gambarPengaturan(); gambarChips(); gambarGrid(); gambarPilihanMapel();
+  if (!U) return;
+  gambarNav();
+  $('pN').value = U.nama; $('pU').value = U.username;
+  if (U.role === 'admin') { gambarDash(); gambarVerifikasi(); gambarLabAdmin(); gambarUser(); gambarMapel(); }
+  else gambarLabGuru();
+}
+
+function muatPublik() {
+  return panggil('getPublicData').then(function (r) {
+    if (U) return;
+    if (!r.success) throw new Error(r.message);
+    pasangData(r.data);
+  }).catch(function (e) {
+    if (dimuat) { toast(e.message, 'err'); return; }
+    $('labsGrid').innerHTML = '<div class="empty">' + ikon('cloud_off') + '<p>' + esc(e.message) + '</p><button class="btn btn-o btn-sm" style="margin-top:12px" data-act="muat-ulang">Coba lagi</button></div>';
+  });
+}
+
+/* Ambil data terbaru dari spreadsheet di latar belakang */
+function segarkan(paksa) {
+  if (!U || (!paksa && Date.now() - terakhirSegar < 10000)) return;
+  terakhirSegar = Date.now();
+  kerjakan(null, 'getAppData');
+}
+
+/* ===== HALAMAN & MENU ===== */
+function showP(n) {
+  semua('.page').forEach(function (p) { p.classList.toggle('hide', p.id !== 'page-' + n); });
+  tampil('navbar', n !== 'login');
+  tampil('btn-mob', n === 'guru' || n === 'admin');
+  tutupMenu(); gambarNav();
+  window.scrollTo(0, 0);
+  if (n === 'login') { $('lErr').textContent = ''; $('lU').focus(); }
+}
+function halaman() { var p = semua('.page').find(function (x) { return !x.classList.contains('hide'); }); return p.id.slice(5); }
+
+function gambarNav() {
+  ['btn-pindah', 'nav-u', 'btn-keluar'].forEach(function (i) { tampil(i, !!U); });
+  tampil('btn-masuk', !U);
+  if (!U) return;
+  var diBeranda = halaman() === 'beranda', b = $('btn-pindah');
+  b.dataset.act = diBeranda ? 'dashboard' : 'beranda';
+  b.innerHTML = ikon(diBeranda ? 'dashboard' : 'home') + '<span class="teks">' + (diBeranda ? 'Dashboard' : 'Beranda') + '</span>';
+  b.setAttribute('aria-label', diBeranda ? 'Dashboard' : 'Beranda');
+  $('nav-av').textContent = (U.nama || '?').charAt(0).toUpperCase();
+  $('nav-nm').textContent = U.nama;
+}
+
+function bukaPanel(p) {
+  var hal = $('page-' + U.role);
+  panelAktif = p;
+  semua('.pn', hal).forEach(function (x) { x.classList.toggle('hide', x.id !== 'pn-' + p); });
+  semua('.sb-item', hal).forEach(function (x) { x.classList.toggle('on', x.dataset.panel === (p === 'form-lab' && $('gLId').value ? (U.role === 'admin' ? 'a-labs' : 'g-labs') : p)); });
+  if (p === 'a-set') isiPengaturan();
+  tutupForm(); tutupMenu();
+  hal.querySelector('.dm').scrollTop = 0; window.scrollTo(0, 0);
+  segarkan();
+}
+function tutupMenu() { semua('.sb').forEach(function (x) { x.classList.remove('open'); }); semua('.sb-ov').forEach(function (x) { x.classList.add('hide'); }); }
+function bukaMenu() {
+  var hal = $('page-' + U.role), buka = !hal.querySelector('.sb').classList.contains('open');
+  tutupMenu();
+  if (buka) { hal.querySelector('.sb').classList.add('open'); hal.querySelector('.sb-ov').classList.remove('hide'); }
+}
+function dashboard() { showP(U.role); }
+
+/* ===== LOGIN, SESI, DAN IDLE 5 MENIT ===== */
+var IDLE_MS = 5 * 60 * 1000, PERINGATAN_MS = 4 * 60 * 1000, peringatan = null, catatTerakhir = 0, posisiTetikus = '';
+
+function mulaiSesi() {
+  var slot = $('page-' + U.role).querySelector('.slot');
+  slot.appendChild($('pn-form-lab')); slot.appendChild($('pn-profil'));
+  kosongkanFormLab();
+  $('f-pass').reset();
+  dashboard();
+  bukaPanel(U.role === 'admin' ? 'a-dash' : 'g-labs');
+}
+function keluar() {
+  U = null; TOKEN = ''; S.kelola = []; S.users = [];
+  simpan.del('lv_sesi'); simpan.del('lv_aktif');
+  hapusPeringatan(); tutupCf(); tutupDetail();
+  ['tb-glabs', 'tb-alabs', 'tb-ausers', 'verify-list'].forEach(function (i) { $(i).innerHTML = ''; });
+  $('f-login').reset();
+  showP('beranda');
+}
+function diam() { return Date.now() - Number(simpan.get('lv_aktif') || 0); }
+function catatAktif() { catatTerakhir = Date.now(); simpan.set('lv_aktif', catatTerakhir); }
+function hapusPeringatan() { if (peringatan) { peringatan.remove(); peringatan = null; } }
+function sesiHabis() { keluar(); toast('Anda keluar otomatis karena 5 menit tidak ada aktivitas.', 'info'); }
+
+function adaAktivitas(e) {
+  if (!U) return;
+  if (e.type === 'mousemove') { // abaikan gerakan semu dari browser
+    var p = e.screenX + ',' + e.screenY; if (p === posisiTetikus) return; posisiTetikus = p;
+  }
+  if (diam() >= IDLE_MS) { sesiHabis(); return; } // misalnya laptop baru bangun dari mode tidur
+  hapusPeringatan();
+  if (Date.now() - catatTerakhir > 1000) catatAktif();
+}
+function cekIdle() {
+  if (!U) return;
+  if (!simpan.get('lv_sesi')) { keluar(); return; } // sudah keluar dari tab lain
+  var d = diam();
+  if (d >= IDLE_MS) { sesiHabis(); return; }
+  if (d < PERINGATAN_MS) { hapusPeringatan(); return; }
+  if (!peringatan) { peringatan = document.createElement('div'); peringatan.className = 'idle-warn'; peringatan.setAttribute('role', 'alert'); document.body.appendChild(peringatan); }
+  peringatan.textContent = 'Tidak ada aktivitas. Keluar otomatis dalam ' + Math.ceil((IDLE_MS - d) / 1000) + ' detik.';
+}
+
+/* ===== FORMAT OTOMATIS PETUNJUK & DESKRIPSI ===== */
+var RE_JUDUL = /^(?:langkah(?:[- ]langkah)?|petunjuk|prosedur|cara|tahapan)(?: (?:kerja|praktikum|percobaan|kegiatan|penggunaan))?\s*(?:\([^)]*\))?\s*:?$|^(?:alat(?:(?: dan | & |\/)bahan)?|bahan|tujuan|persiapan|catatan|kesimpulan|keselamatan kerja)(?: praktikum| percobaan)?\s*:?$/i;
+var RE_NOMOR = /^(?:\(\d{1,2}\)\s*|\d{1,2}[.)](?!\d)\s*|\d{1,2}\s+[-–]\s+(?!\d))/;  // "1. " "1) " "(1)", tetapi bukan "10 ml" atau "1.5 ml"
+var RE_BUTIR = /^(?:[•▪●]\s*|[-–*]\s+)/;
+
+function barisTeks(t) { return String(t || '').split(/\r?\n/).map(function (x) { return x.trim(); }).filter(Boolean); }
+
+function formatPetunjuk(teks) {
+  var baris = barisTeks(teks), html = '', langkah = [], lepas = [];
+  var adaLangkah = baris.some(function (b) { return !RE_BUTIR.test(b) && !RE_JUDUL.test(b); });
+  function tutup() {
+    if (lepas.length) html += '<ul class="pet-list">' + lepas.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+    if (langkah.length) html += '<ol class="pet-steps">' + langkah.map(function (l, i) {
+      return '<li><span class="pet-step-num">' + (i + 1) + '</span><div class="pet-step-txt">' + esc(l.t) +
+        (l.s.length ? '<ul>' + l.s.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') + '</div></li>';
+    }).join('') + '</ol>';
+    langkah = []; lepas = [];
+  }
+  baris.forEach(function (b, i) {
+    var bernomor = RE_NOMOR.test(b), butir = RE_BUTIR.test(b);
+    var isi = b.replace(RE_NOMOR, '').replace(RE_BUTIR, '') || b;
+    var diikutiButir = i + 1 < baris.length && RE_BUTIR.test(baris[i + 1]);
+    if (!bernomor && !butir && (RE_JUDUL.test(b) || (/:$/.test(b) && b.length <= 60 && !diikutiButir))) {
+      tutup(); html += '<h5>' + esc(b.replace(/\s*:$/, '')) + '</h5>';
+    } else if (butir && adaLangkah) {
+      if (langkah.length) langkah[langkah.length - 1].s.push(isi); else lepas.push(isi);
+    } else {
+      if (lepas.length) tutup();
+      langkah.push({ t: isi, s: [] });
+    }
+  });
+  tutup();
+  return html;
+}
+
+function formatDeskripsi(teks) {
+  var html = '', butir = [];
+  function tutup() { if (butir.length) html += '<ul>' + butir.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; butir = []; }
+  function label(x) { return esc(x).replace(/^([^:.,]{2,30}):(\s|$)/, '<strong>$1:</strong>$2'); } // "Tujuan: ..." ditebalkan
+  barisTeks(teks).forEach(function (b) {
+    if (RE_BUTIR.test(b) || RE_NOMOR.test(b)) butir.push(label(b.replace(RE_NOMOR, '').replace(RE_BUTIR, '')));
+    else { tutup(); html += '<p>' + label(b) + '</p>'; }
+  });
+  tutup();
+  return html;
+}
+
+function tanggal(t) { var d = new Date(t); return !t || isNaN(d) ? '-' : d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }); }
+
+/* ===== BERANDA ===== */
+function gambarPengaturan() {
+  var s = S.settings, nm = s.Nama_Madrasah || 'Portal Lab Virtual';
+  document.title = nm === 'Portal Lab Virtual' ? nm : 'Lab Virtual ' + nm;
+  $('hero-title').textContent = nm; $('nav-title').textContent = nm; $('ft-nm').textContent = nm;
+  $('hero-desc').textContent = s.Deskripsi || 'Jelajahi dunia sains melalui praktikum virtual';
+  $('hero-ta').textContent = 'Tahun Ajaran ' + (s.Tahun_Ajaran || ''); tampil('hero-badge', !!s.Tahun_Ajaran);
+  $('ft-al').textContent = s.Alamat ? ' | ' + s.Alamat : '';
+}
+function gambarChips() {
+  if (filterMapel !== 'all' && !S.mapel.some(function (m) { return m.id === filterMapel; })) filterMapel = 'all';
+  $('chips').innerHTML = [{ id: 'all', nama: 'Semua', icon: '' }].concat(S.mapel).map(function (m) {
+    var on = m.id === filterMapel;
+    return '<button class="chip' + (on ? ' on' : '') + '" aria-pressed="' + on + '" data-act="filter" data-id="' + esc(m.id) + '">' + esc((m.icon + ' ' + m.nama).trim()) + '</button>';
+  }).join('');
+}
+function lencanaMapel(l, kelas, denganIkon) {
+  return '<span class="' + kelas + '" style="background:' + esc(l.warnaMapel) + '18;color:' + esc(l.warnaMapel) + '">' + (denganIkon ? esc(l.iconMapel) + ' ' : '') + esc(l.namaMapel) + '</span>';
+}
+function gambarGrid() {
+  var q = $('srcInp').value.trim().toLowerCase();
+  var list = S.labs.filter(function (l) {
+    return (filterMapel === 'all' || l.idMapel === filterMapel) &&
+      (!q || (l.judul + ' ' + l.namaMapel + ' ' + l.namaGuru + ' ' + l.deskripsi).toLowerCase().indexOf(q) > -1);
+  });
+  $('labsGrid').innerHTML = list.length ? list.map(function (l) {
+    var ph = '<div class="lab-thumb-ph">' + esc(l.iconMapel) + '</div>', th = urlAman(l.thumbnail);
+    return '<article class="lab-card"><div class="lab-thumb" data-ikon="' + esc(l.iconMapel) + '">' + (th ? '<img src="' + esc(th) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : ph) + '</div>' +
+      '<div class="lab-body">' + lencanaMapel(l, 'lab-mp', true) + '<h3>' + esc(l.judul) + '</h3>' + (l.deskripsi ? '<div class="desc">' + esc(l.deskripsi) + '</div>' : '') + '</div>' +
+      '<div class="lab-foot"><span class="lab-guru">' + ikon('person') + ' ' + esc(l.namaGuru) + '</span><button class="lab-open" data-act="detail" data-id="' + esc(l.id) + '" aria-label="Buka ' + esc(l.judul) + '">Buka</button></div></article>';
+  }).join('') : '<div class="empty">' + ikon('science') + '<p>' + (S.labs.length ? 'Tidak ada lab yang cocok. Coba kata kunci atau mapel lain.' : 'Belum ada lab virtual yang tayang.') + '</p></div>';
+  $('sL').textContent = S.labs.length; $('sM').textContent = S.mapel.length;
+  $('sG').textContent = new Set(S.labs.map(function (l) { return l.namaGuru; })).size;
+}
+function bukaDetail(id) {
+  var l = S.labs.concat(S.kelola).find(function (x) { return x.id === id; });
+  if (!l) return;
+  $('dl-t').textContent = l.judul; $('dl-mp').textContent = l.namaMapel; $('dl-gr').textContent = l.namaGuru;
+  $('dl-desc').innerHTML = formatDeskripsi(l.deskripsi); tampil('dl-desc', !!l.deskripsi);
+  $('dl-pet-isi').innerHTML = formatPetunjuk(l.petunjuk); tampil('dl-pet', !!l.petunjuk);
+  var u = urlAman(l.url);
+  if (u) $('dl-link').href = u; else $('dl-link').removeAttribute('href');
+  tampil('dl-link', !!u);
+  tampil('det-modal', true); $('det-modal').firstElementChild.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+  (u ? $('dl-link') : $('det-modal').querySelector('button')).focus({ preventScroll: true });
+}
+function tutupDetail() { tampil('det-modal', false); document.body.style.overflow = ''; }
+
+/* ===== DAFTAR LAB (GURU & ADMIN) ===== */
+var STATUS = { aktif: 'Tayang', pending: 'Menunggu verifikasi', ditolak: 'Perlu perbaikan', draft: 'Draft' };
+function lencanaStatus(s) { return '<span class="badge b-' + s + '">' + STATUS[s] + '</span>'; }
+function tombol(act, id, ic, judul, merah) { return '<button class="btn btn-g btn-sm" data-act="' + act + '" data-id="' + esc(id) + '" title="' + judul + '" aria-label="' + judul + '"' + (merah ? ' style="color:var(--rs)"' : '') + '><span class="mi material-icons-round" style="font-size:16px">' + ic + '</span></button>'; }
+function kosong(n, t) { return '<tr><td colspan="' + n + '" class="kosong">' + t + '</td></tr>'; }
+function urutTerbaru(a) { return a.slice().sort(function (x, y) { return x.timestamp < y.timestamp ? 1 : x.timestamp > y.timestamp ? -1 : 0; }); }
+function barisLab(l, admin) {
+  return '<tr><td><strong>' + esc(l.judul) + '</strong>' + (l.catatan ? '<div class="note">Alasan: ' + esc(l.catatan) + '</div>' : '') + '</td><td>' + lencanaMapel(l, 'badge') + '</td>' +
+    (admin ? '<td>' + esc(l.namaGuru) + '</td>' : '') + '<td>' + lencanaStatus(l.status) + '</td><td>' + tanggal(l.timestamp) + '</td><td class="acts">' +
+    tombol('detail', l.id, 'visibility', 'Lihat') + tombol('edit-lab', l.id, 'edit', 'Edit') +
+    (admin && l.status === 'aktif' ? tombol('tolak', l.id, 'undo', 'Kembalikan ke guru') : '') + tombol('hapus-lab', l.id, 'delete', 'Hapus', true) + '</td></tr>';
+}
+function gambarLabGuru() { $('tb-glabs').innerHTML = urutTerbaru(S.kelola).map(function (l) { return barisLab(l); }).join('') || kosong(5, 'Belum ada lab. Klik Tambah untuk mengusulkan lab pertama Anda.'); }
+function gambarLabAdmin() { $('tb-alabs').innerHTML = urutTerbaru(S.kelola).map(function (l) { return barisLab(l, true); }).join('') || kosong(6, 'Belum ada lab yang diusulkan guru.'); }
+
+/* ===== FORM LAB ===== */
+function gambarPilihanMapel() {
+  var s = $('gLMapel'), v = s.value;
+  s.innerHTML = '<option value="">Pilih mapel</option>' + S.mapel.map(function (m) { return '<option value="' + esc(m.id) + '">' + esc(m.icon + ' ' + m.nama) + '</option>'; }).join('');
+  s.value = v; if (s.selectedIndex < 0) s.value = '';
+}
+function modeThumb(m) {
+  thMode = m;
+  semua('.th-tab').forEach(function (t) { t.classList.toggle('on', t.dataset.th === m); });
+  tampil('gThUrl', m === 'url'); tampil('gThFile', m === 'upload');
+  pratinjau();
+}
+function pratinjau() {
+  var u = thMode === 'upload' ? (thFile && thFile.data) : urlGambar($('gLThU').value.trim());
+  $('gThPrev').innerHTML = u ? '<img src="' + esc(u) + '" alt="Pratinjau thumbnail" referrerpolicy="no-referrer">' : ikon('image');
+}
+function urlGambar(u) {
+  if (u && !/^[a-z][a-z0-9+.\-]*:/i.test(u)) u = 'https://' + u;
+  var m = /^https:\/\/drive\.google\.com\//.test(u) && u.match(/(?:\/d\/|[?&]id=)([\w-]{10,})/);
+  return m ? 'https://lh3.googleusercontent.com/d/' + m[1] + '=w800' : urlAman(u);
+}
+/* Gambar diperkecil di browser (maks. 1000 px) supaya unggahan cepat */
+function pilihFile() {
+  var f = $('gLThF').files[0];
+  thFile = null; $('gThSt').textContent = ''; pratinjau();
+  if (!f) return;
+  if (!/^image\/(png|jpeg|gif|webp)$/.test(f.type)) { $('gLThF').value = ''; toast('Gunakan gambar JPG, PNG, GIF, atau WebP.', 'err'); return; }
+  $('gThSt').textContent = 'Menyiapkan gambar...';
+  var alamat = URL.createObjectURL(f), img = new Image();
+  img.onload = function () {
+    URL.revokeObjectURL(alamat);
+    if ($('gLThF').files[0] !== f) return;
+    var k = Math.min(1, 1000 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(img.naturalWidth * k)); c.height = Math.max(1, Math.round(img.naturalHeight * k));
+    var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+    var data = c.toDataURL('image/jpeg', .85);
+    thFile = { data: data, nama: f.name.replace(/\.\w+$/, '') + '.jpg' };
+    $('gThSt').textContent = 'Siap diunggah: ' + f.name + ' (' + Math.round(data.length * .75 / 1024) + ' KB)';
+    pratinjau();
+  };
+  img.onerror = function () { URL.revokeObjectURL(alamat); $('gLThF').value = ''; $('gThSt').textContent = ''; toast('File gambar rusak atau tidak terbaca.', 'err'); };
+  img.src = alamat;
+}
+function kosongkanFormLab() {
+  $('f-lab').reset(); $('gLId').value = ''; thFile = null; $('gThSt').textContent = '';
+  $('gf-t').textContent = 'Tambah Lab Virtual'; tampil('lab-tolak', false); tampil('lab-info', false);
+  var admin = U && U.role === 'admin';
+  tampil('btn-draft', !admin);
+  $('btn-kirim').innerHTML = admin ? ikon('save') + ' Simpan' : ikon('send') + ' Kirim untuk Verifikasi';
+  modeThumb('url');
+}
+function editLab(id) {
+  var l = S.kelola.find(function (x) { return x.id === id; });
+  if (!l) { toast('Lab tidak ditemukan.', 'err'); return; }
+  kosongkanFormLab();
+  $('gLId').value = l.id; $('gLJudul').value = l.judul; $('gLMapel').value = l.idMapel;
+  if ($('gLMapel').selectedIndex < 0) $('gLMapel').value = '';
+  $('gLDesc').value = l.deskripsi; $('gLPet').value = l.petunjuk; $('gLUrl').value = l.url; $('gLThU').value = l.thumbnail;
+  $('gf-t').textContent = 'Edit Lab Virtual';
+  if (l.catatan) { $('lab-tolak').innerHTML = '<strong>Alasan dikembalikan oleh admin</strong>' + esc(l.catatan); tampil('lab-tolak', true); }
+  if (U.role !== 'admin' && l.status === 'aktif') { $('lab-info').textContent = 'Lab ini sedang tayang. Setelah disimpan atau dikirim, lab turun dari beranda sampai admin menyetujuinya lagi.'; tampil('lab-info', true); }
+  modeThumb('url');
+  bukaPanel('form-lab');
+}
+function kembaliDaftar() { kosongkanFormLab(); bukaPanel(U.role === 'admin' ? 'a-labs' : 'g-labs'); }
+
+function kirimLab(aksi, btn) {
+  if ($('btn-kirim').disabled || $('btn-draft').disabled) return;
+  var draft = aksi === 'draft';
+  var d = { id: $('gLId').value, aksi: aksi, judul: $('gLJudul').value.trim(), idMapel: $('gLMapel').value, deskripsi: $('gLDesc').value.trim(), petunjuk: $('gLPet').value.trim(), url: $('gLUrl').value.trim(), thumbnail: $('gLThU').value.trim() };
+  if (!d.judul) { toast('Judul lab wajib diisi.', 'err'); $('gLJudul').focus(); return; }
+  if (!draft && !d.idMapel) { toast('Pilih mata pelajaran.', 'err'); $('gLMapel').focus(); return; }
+  if (!draft && !d.url) { toast('URL lab wajib diisi.', 'err'); $('gLUrl').focus(); return; }
+  var lain = btn.id === 'btn-draft' ? $('btn-kirim') : $('btn-draft');
+  lain.disabled = true;
+  var unggah = thMode === 'upload' && thFile
+    ? kerjakan(btn, 'uploadThumbnail', [thFile.data.split(',')[1], thFile.nama, 'image/jpeg']).then(function (r) {
+        if (!r) return false;
+        // Simpan alamatnya, supaya tidak terunggah dua kali bila penyimpanan gagal
+        d.thumbnail = r.url; $('gLThU').value = r.url; thFile = null; $('gLThF').value = ''; $('gThSt').textContent = ''; modeThumb('url');
+        return true;
+      })
+    : Promise.resolve(true);
+  unggah.then(function (ok) {
+    if (!ok) return null;
+    return kerjakan(btn, 'saveLab', [d], U && U.role === 'admin' ? 'Perubahan disimpan.' : draft ? 'Draft disimpan.' : 'Lab dikirim untuk diverifikasi admin.');
+  }).then(function (r) { lain.disabled = false; if (r) kembaliDaftar(); });
+}
+
+/* ===== ADMIN ===== */
+function gambarDash() {
+  var j = function (s) { return S.kelola.filter(function (l) { return l.status === s; }).length; };
+  $('a-sc').innerHTML = [
+    ['science', 'Total lab', S.kelola.length, 'var(--pl)', 'var(--p)'], ['check_circle', 'Tayang', j('aktif'), 'var(--sl)', 'var(--s)'],
+    ['hourglass_top', 'Menunggu verifikasi', j('pending'), 'var(--al)', '#b45309'], ['people', 'Guru', S.users.filter(function (u) { return u.role === 'guru'; }).length, '#fce7f3', '#db2777']
+  ].map(function (c) { return '<div class="sc"><div class="sc-ic" style="background:' + c[3] + ';color:' + c[4] + '">' + ikon(c[0]) + '</div><div><div class="sc-n" style="color:' + c[4] + '">' + c[2] + '</div><div class="sc-l">' + c[1] + '</div></div></div>'; }).join('');
+  var data = S.mapel.map(function (m) { return { m: m, n: S.labs.filter(function (l) { return l.idMapel === m.id; }).length }; });
+  var maks = Math.max.apply(null, [1].concat(data.map(function (x) { return x.n; })));
+  $('a-chart').innerHTML = data.map(function (x) { return '<div class="batang"><div class="nm">' + esc(x.m.nama) + '</div><div class="jalur"><div class="isi" style="width:' + (x.n / maks * 100) + '%;background:' + esc(x.m.warna) + '"></div></div><div class="jm">' + x.n + '</div></div>'; }).join('') || '<p class="hint">Belum ada mata pelajaran.</p>';
+  $('badge-pending').textContent = j('pending'); tampil('badge-pending', j('pending') > 0);
+}
+function gambarVerifikasi() {
+  var p = urutTerbaru(S.kelola.filter(function (l) { return l.status === 'pending'; })).reverse(); // yang paling lama menunggu di atas
+  $('verify-list').innerHTML = p.map(function (l) {
+    var th = urlAman(l.thumbnail), u = urlAman(l.url);
+    return '<div class="v-card"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><div><h4>' + esc(l.judul) + '</h4><div class="v-meta">' + lencanaMapel(l, 'badge', true) + ' ' + esc(l.namaGuru) + ', ' + tanggal(l.timestamp) + '</div></div>' +
+      (th ? '<img src="' + esc(th) + '" alt="" referrerpolicy="no-referrer" style="width:96px;height:64px;object-fit:cover;border-radius:8px;flex-shrink:0">' : '') + '</div>' +
+      (l.deskripsi ? '<div class="det-desc">' + formatDeskripsi(l.deskripsi) + '</div>' : '') + (l.petunjuk ? '<div class="det-pet pet-box">' + formatPetunjuk(l.petunjuk) + '</div>' : '') +
+      (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener" class="v-url">' + esc(u) + '</a>' : '<p class="note">URL lab tidak valid: ' + esc(l.url) + '</p>') +
+      '<div class="v-acts"><button class="btn btn-s btn-sm" data-act="setujui" data-id="' + esc(l.id) + '">' + ikon('check') + ' Setujui</button><button class="btn btn-d btn-sm" data-act="tolak" data-id="' + esc(l.id) + '">' + ikon('close') + ' Tolak</button></div></div>';
+  }).join('') || '<div class="empty">' + ikon('task_alt') + '<p>Tidak ada lab yang menunggu verifikasi.</p></div>';
+}
+function gambarUser() {
+  $('tb-ausers').innerHTML = S.users.map(function (x) {
+    return '<tr><td>' + esc(x.nama) + '</td><td>' + esc(x.username) + '</td><td><span class="badge ' + (x.role === 'admin' ? 'b-pending">Admin' : 'b-draft">Guru') + '</span></td><td class="acts">' +
+      tombol('edit-user', x.id, 'edit', 'Edit') + (x.id === U.id ? '' : tombol('hapus-user', x.id, 'delete', 'Hapus', true)) + '</td></tr>';
+  }).join('');
+}
+function gambarMapel() {
+  $('tb-amapel').innerHTML = S.mapel.map(function (x) {
+    return '<tr><td style="font-size:1.2rem">' + esc(x.icon) + '</td><td>' + esc(x.nama) + '</td><td><span style="display:inline-block;width:22px;height:22px;border-radius:6px;background:' + esc(x.warna) + ';vertical-align:middle"></span> ' + esc(x.warna) + '</td><td class="acts">' +
+      tombol('edit-mapel', x.id, 'edit', 'Edit') + tombol('hapus-mapel', x.id, 'delete', 'Hapus', true) + '</td></tr>';
+  }).join('') || kosong(4, 'Belum ada mata pelajaran.');
+}
+function tutupForm() { tampil('f-user', false); tampil('f-mapel', false); }
+function formUser(u) {
+  $('uf-t').textContent = u ? 'Edit User' : 'Tambah User'; $('uId').value = u ? u.id : ''; $('uNm').value = u ? u.nama : ''; $('uUn').value = u ? u.username : '';
+  $('uPw').value = ''; $('uRl').value = u ? u.role : 'guru'; $('pw-h').textContent = u ? 'Kosongkan jika tidak diubah.' : 'Minimal 6 karakter.';
+  tampil('f-user', true); $('f-user').scrollIntoView({ block: 'nearest' }); $('uNm').focus();
+}
+function formMapel(m) {
+  $('mf-t').textContent = m ? 'Edit Mata Pelajaran' : 'Tambah Mata Pelajaran'; $('mId').value = m ? m.id : ''; $('mNm').value = m ? m.nama : '';
+  $('mWr').value = m ? m.warna : '#4f46e5'; $('mIc').value = m ? m.icon : '';
+  tampil('f-mapel', true); $('f-mapel').scrollIntoView({ block: 'nearest' }); $('mNm').focus();
+}
+function isiPengaturan() { var s = S.settings; $('sNm').value = s.Nama_Madrasah || ''; $('sDc').value = s.Deskripsi || ''; $('sTA').value = s.Tahun_Ajaran || ''; $('sAl').value = s.Alamat || ''; }
+
+/* ===== DIALOG & PESAN ===== */
+function konfirmasi(o, aksi) {
+  $('cf-ic').textContent = o.ikon || 'warning'; $('cf-ic').style.color = 'var(--rs)';
+  $('cf-t').textContent = o.judul; $('cf-m').textContent = o.isi; $('cf-ok').textContent = o.tombol || 'Hapus';
+  $('cf-tx').value = ''; tampil('cf-alasan', !!o.alasan); $('cf-ok').disabled = false;
+  aksiCf = { butuhAlasan: !!o.alasan, jalan: aksi };
+  tampil('cf', true); (o.alasan ? $('cf-tx') : $('cf-ok')).focus();
+}
+function tutupCf() { tampil('cf', false); aksiCf = null; }
+function hapus(fn, id, judul, isi, pesan) { konfirmasi({ judul: judul, isi: isi }, function (b) { return kerjakan(b, fn, [id], pesan); }); }
+
+function toast(m, t) {
+  var e = document.createElement('div');
+  e.className = 'toast toast-' + (t || 'info');
+  e.innerHTML = '<span class="mi material-icons-round" style="font-size:18px">' + (t === 'ok' ? 'check_circle' : t === 'err' ? 'error' : 'info') + '</span><span>' + esc(m) + '</span>';
+  $('toast-box').appendChild(e);
+  while ($('toast-box').children.length > 2) $('toast-box').firstElementChild.remove();
+  setTimeout(function () { e.remove(); }, t === 'err' ? 6000 : 3500);
+}
+
+/* ===== PENANGANAN KLIK ===== */
+var AKSI = {
+  'beranda': function () { showP('beranda'); },
+  'dashboard': function () { dashboard(); segarkan(); },
+  'ke-login': function () { showP('login'); },
+  'keluar': function () { keluar(); toast('Anda sudah keluar.', 'info'); },
+  'menu': bukaMenu,
+  'jelajah': function () { $('labs-anchor').scrollIntoView({ behavior: 'smooth', block: 'start' }); },
+  'muat-ulang': function () { $('labsGrid').innerHTML = '<div class="sk"></div><div class="sk"></div><div class="sk"></div>'; muatPublik(); },
+  'filter': function (id) { filterMapel = id; gambarChips(); gambarGrid(); },
+  'detail': bukaDetail, 'tutup-detail': tutupDetail, 'tutup-cf': tutupCf, 'tutup-form': tutupForm,
+  'lab-baru': function () { kosongkanFormLab(); bukaPanel('form-lab'); },
+  'edit-lab': editLab, 'batal-lab': kembaliDaftar,
+  'hapus-lab': function (id) { hapus('deleteLab', id, 'Hapus lab?', 'Lab ini akan dihapus permanen.', 'Lab dihapus.'); },
+  'setujui': function (id, b) { kerjakan(b, 'verifyLab', [id, 'aktif', ''], 'Lab disetujui dan sudah tayang di beranda.'); },
+  'tolak': function (id) {
+    konfirmasi({ ikon: 'undo', judul: 'Kembalikan ke guru?', isi: 'Tuliskan alasannya agar guru tahu apa yang perlu diperbaiki.', tombol: 'Tolak dan kembalikan', alasan: true },
+      function (b, alasan) { return kerjakan(b, 'verifyLab', [id, 'ditolak', alasan], 'Lab dikembalikan ke guru beserta alasannya.'); });
+  },
+  'user-baru': function () { formUser(); }, 'edit-user': function (id) { formUser(S.users.find(function (x) { return x.id === id; })); },
+  'hapus-user': function (id) { hapus('deleteUser', id, 'Hapus user?', 'Akun dihapus permanen. Lab miliknya tetap ada.', 'User dihapus.'); },
+  'mapel-baru': function () { formMapel(); }, 'edit-mapel': function (id) { formMapel(S.mapel.find(function (x) { return x.id === id; })); },
+  'hapus-mapel': function (id) { hapus('deleteMapel', id, 'Hapus mata pelajaran?', 'Mata pelajaran ini akan dihapus permanen.', 'Mata pelajaran dihapus.'); }
+};
+document.addEventListener('click', function (e) {
+  if (e.target === $('det-modal')) { tutupDetail(); return; }
+  var t = e.target.closest('[data-act],[data-panel],[data-th]');
+  if (!t || t.disabled) return;
+  if (t.dataset.th) modeThumb(t.dataset.th);
+  else if (t.dataset.panel) { if (!U) return; if (t.dataset.panel === 'form-lab') kosongkanFormLab(); bukaPanel(t.dataset.panel); }
+  else AKSI[t.dataset.act](t.dataset.id, t);
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape') return;
+  if (!$('cf').classList.contains('hide')) tutupCf(); else tutupDetail();
+});
+/* Gambar gagal dimuat: coba alamat Drive cadangan, lalu ganti dengan ikon */
+document.addEventListener('error', function (e) {
+  var i = e.target;
+  if (!i || i.tagName !== 'IMG') return;
+  var m = i.src.match(/^https:\/\/lh3\.googleusercontent\.com\/d\/([\w-]+)/);
+  if (m) { i.src = 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w800'; return; }
+  var w = i.parentElement;
+  if (w.classList.contains('lab-thumb')) w.innerHTML = '<div class="lab-thumb-ph">' + esc(w.dataset.ikon) + '</div>';
+  else if (w.id === 'gThPrev') w.innerHTML = ikon('broken_image');
+  else i.remove();
+}, true);
+
+/* ===== FORMULIR ===== */
+function saatKirim(id, fn) { $(id).addEventListener('submit', function (e) { e.preventDefault(); fn(e.submitter || $(id).querySelector('[type=submit]:not(.hide)')); }); }
+
+saatKirim('f-login', function (b) {
+  var u = $('lU').value.trim(), p = $('lP').value;
+  if (!u || !p) { $('lErr').textContent = 'Isi username dan password.'; return; }
+  if (b.disabled) return;
+  $('lErr').textContent = ''; b.disabled = true;
+  panggil('login', u, p).then(function (r) {
+    if (!r.success) { $('lErr').textContent = r.message; return; }
+    catatAktif(); terima(r); $('f-login').reset(); mulaiSesi();
+    toast('Selamat datang, ' + U.nama + '.', 'ok');
+  }).catch(function (e) { $('lErr').textContent = e.message; }).then(function () { b.disabled = false; });
+});
+saatKirim('f-lab', function (b) { kirimLab(b.value === 'draft' ? 'draft' : 'kirim', b.value ? b : $('btn-kirim')); });
+$('f-lab').addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.tagName === 'INPUT') e.preventDefault(); }); // Enter tidak mengirim form tanpa sengaja
+saatKirim('f-user', function (b) {
+  var d = { id: $('uId').value, nama: $('uNm').value.trim(), username: $('uUn').value.trim(), password: $('uPw').value, role: $('uRl').value };
+  kerjakan(b, 'saveUser', [d], d.id ? 'User diperbarui.' : 'User ditambahkan.').then(function (r) {
+    if (!r) return;
+    tutupForm();
+    if (U.role !== 'admin') mulaiSesi(); // admin mengubah perannya sendiri
+  });
+});
+saatKirim('f-mapel', function (b) {
+  var d = { id: $('mId').value, nama: $('mNm').value.trim(), warna: $('mWr').value, icon: $('mIc').value.trim() };
+  kerjakan(b, 'saveMapel', [d], d.id ? 'Mata pelajaran diperbarui.' : 'Mata pelajaran ditambahkan.').then(function (r) { if (r) tutupForm(); });
+});
+saatKirim('f-set', function (b) { kerjakan(b, 'saveSettings', [{ Nama_Madrasah: $('sNm').value, Deskripsi: $('sDc').value, Tahun_Ajaran: $('sTA').value, Alamat: $('sAl').value }], 'Pengaturan disimpan.'); });
+saatKirim('f-pass', function (b) { kerjakan(b, 'changePassword', [$('pO').value, $('pW').value], 'Password diubah.').then(function (r) { if (r) { $('pO').value = ''; $('pW').value = ''; } }); });
+saatKirim('f-cf', function (b) {
+  if (!aksiCf) return;
+  var alasan = $('cf-tx').value.trim();
+  if (aksiCf.butuhAlasan && !alasan) { toast('Alasan wajib diisi.', 'err'); $('cf-tx').focus(); return; }
+  aksiCf.jalan(b, alasan).then(function (r) { if (r) tutupCf(); });
+});
+$('srcInp').addEventListener('input', gambarGrid);
+$('gLThU').addEventListener('input', pratinjau);
+$('gLThF').addEventListener('change', pilihFile);
+
+/* ===== MULAI ===== */
+$('ft-yr').textContent = new Date().getFullYear();
+['mousemove', 'mousedown', 'keydown', 'wheel', 'scroll', 'touchstart'].forEach(function (ev) { document.addEventListener(ev, adaAktivitas, { passive: true, capture: true }); });
+setInterval(cekIdle, 1000);
+document.addEventListener('visibilitychange', function () { if (!document.hidden) cekIdle(); });
+
+// Tampilkan salinan terakhir seketika, lalu perbarui dari spreadsheet
+try { var c = JSON.parse(simpan.get('lv_publik')); if (c && c.labs) pasangData(c); } catch (e) { simpan.del('lv_publik'); }
+
+var sesi = null;
+try { sesi = JSON.parse(simpan.get('lv_sesi')); } catch (e) {}
+if (sesi && sesi.u && sesi.t && diam() < IDLE_MS) {
+  U = sesi.u; TOKEN = sesi.t; catatAktif();
+  if (U.role !== 'admin') U.role = 'guru';
+  mulaiSesi(); // segarkan() di dalamnya sekaligus memeriksa token ke server
+} else {
+  simpan.del('lv_sesi');
+  muatPublik();
+  if (new URLSearchParams(location.search).get('page') === 'login') showP('login'); // tautan langsung: ...?page=login
+}
+})();
+</script>
+</body>
+</html>
